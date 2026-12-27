@@ -1,13 +1,13 @@
 # Proper NR Bridge
 
-The small DLL that Proper Shaders needs for NVIDIA DLSS 5 Neural Rendering.
+The small DLL that [Proper Shaders](https://www.patreon.com/djjr) needs for NVIDIA DLSS 5 Neural Rendering.
 
 An add-on for GTA San Andreas. It is part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game. That repository lists all the parts.
 
 ## What you need
 
 - GTA San Andreas **1.0 US** (`gta_sa.exe`). Other versions have other addresses, and Steam and Rockstar copies must be downgraded first.
-- SA Proper Shaders 12-26 by Junior_Djjr and Jéssica Natália ([Patreon](https://www.patreon.com/djjr)).
+- [SA Proper Shaders](https://www.patreon.com/djjr) 12-26 by Junior_Djjr and Jéssica Natália.
 - `nvngx_dlssnr.dll` from NVIDIA, which is not in this repository.
 
 ## Install

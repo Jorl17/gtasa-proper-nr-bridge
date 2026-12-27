@@ -1,1 +1,9 @@
 nvngx.dll_dlssnr.dll
+*.asi
+*.exe
+*.dll
+*.o
+*.log
+*.prev.log
+out/
+__pycache__/

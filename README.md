@@ -1,38 +1,41 @@
 # Proper NR Bridge
 
-The small DLL that [Proper Shaders](https://www.patreon.com/djjr) needs for NVIDIA DLSS 5 Neural Rendering.
+A small DLL that [SA Proper Shaders](https://www.patreon.com/djjr) needs before you can use NVIDIA DLSS 5 Neural Rendering with it. The downloads of Proper Shaders do not contain this DLL.
 
-An add-on for GTA San Andreas. It is part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game. That repository lists all the parts.
+This is one part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game.
 
 ## What you need
 
-- GTA San Andreas **1.0 US** (`gta_sa.exe`). Other versions have other addresses, and Steam and Rockstar copies must be downgraded first.
+- GTA San Andreas **1.0 US** (`gta_sa.exe`). If you have the Steam or the Rockstar version, downgrade it to 1.0 US first.
 - [SA Proper Shaders](https://www.patreon.com/djjr) 12-26 by Junior_Djjr and Jéssica Natália.
 - `nvngx_dlssnr.dll` from NVIDIA, which is not in this repository.
+- [llvm-mingw](https://github.com/mstorsjo/llvm-mingw), to build the DLL. There is no finished file to download yet.
 
 ## Install
 
-1. Install everything under "What you need".
-2. Build the add-on, see "Build". There are no ready builds here yet.
-3. Close the game and put `nvngx.dll_dlssnr.dll` into `modloader/Proper Shaders/library/DLSS5/`, next to `nvngx_dlssnr.dll`.
-4. Start the game. To remove the add-on, delete the file again.
+1. Install everything under "What you need", and put `nvngx_dlssnr.dll` into `modloader/Proper Shaders/library/DLSS5`.
+2. Download this repository and build the DLL, see [Build and tests](#build-and-tests). You get the file `nvngx.dll_dlssnr.dll`. Do not rename it, because NVIDIA's DLL works only with a caller that has `nvngx.dll` in its path.
+3. Close the game and copy the file into `modloader/Proper Shaders/library/DLSS5` as well.
+4. Start the game.
 
-I install my own setup with [App Recipes](https://github.com/Jorl17/app-recipes), my personal tool that puts a whole modded game together from a recipe. You do not need it for this add-on.
+To remove it, delete `nvngx.dll_dlssnr.dll` again.
 
-## Details
+I normally install my whole game with [App Recipes](https://github.com/Jorl17/app-recipes), my personal installer. You do not need it here.
 
-SA Proper Shaders (ProperUpscaler64.exe) runs NVIDIA DLSS 5 Neural Rendering through a small DLL named
-`nvngx.dll_dlssnr.dll` with six exports: ProperNrLoad, ProperNrInit, ProperNrCreate, ProperNrEvaluate,
-ProperNrRelease and ProperNrShutdown. The Proper Shaders downloads do not contain it. We read the calls in
-ProperUpscaler64.exe (12-26) and wrote this DLL, which passes each call on to the matching
-NVSDK_NGX_D3D12_* export of NVIDIA's `nvngx_dlssnr.dll`.
+## How it works
 
-Build with llvm-mingw:
+`ProperUpscaler64.exe`, a part of Proper Shaders, looks for a DLL with six functions: `ProperNrLoad`, `ProperNrInit`, `ProperNrCreate`, `ProperNrEvaluate`, `ProperNrRelease` and `ProperNrShutdown`. We read in version 12-26 how it calls them, and wrote this DLL. `ProperNrLoad` loads `nvngx_dlssnr.dll`. Each of the others passes its call on to the matching `NVSDK_NGX_D3D12_` function there. All settings of Neural Rendering come from Proper Shaders.
 
-    clang --target=x86_64-w64-mingw32 -O2 -Wall -Wextra -Werror -fno-optimize-sibling-calls -shared -s -static bridge.c -o nvngx.dll_dlssnr.dll
+No call to NVIDIA's DLL may be the last instruction of a function, because the compiler would turn it into a jump, and then the caller would no longer be this DLL. For this reason we store each result first and build with `-fno-optimize-sibling-calls`.
 
-Put it next to `nvngx_dlssnr.dll` in `modloader\Proper Shaders\library\DLSS5\`.
+## Build and tests
+
+Put the `bin` folder of llvm-mingw in `PATH` and run this in a shell such as Git Bash. It builds a 64-bit DLL:
+
+    sh build.sh
+
+There is no test for this DLL.
 
 ## Licence
 
-GNU General Public License, version 3, see [LICENSE](LICENSE). GTA San Andreas belongs to Rockstar Games, and the other mods to their authors. This project has no connection to them.
+GNU General Public License, version 3, see [LICENSE](LICENSE). GTA San Andreas belongs to Rockstar Games, and the other mods belong to their authors. This project has no connection to them.

@@ -1,6 +1,6 @@
 # Proper NR Bridge
 
-A small DLL that [SA Proper Shaders](https://www.patreon.com/djjr) needs before you can use NVIDIA DLSS 5 Neural Rendering with it. The downloads of Proper Shaders do not contain this DLL.
+A small DLL that [SA Proper Shaders](https://www.patreon.com/djjr) needs before you can use [NVIDIA DLSS](https://www.nvidia.com/en-us/geforce/technologies/dlss/) 5 Neural Rendering with it. The downloads of [Proper Shaders](https://www.patreon.com/djjr) do not contain this DLL.
 
 This is one part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game.
 
@@ -24,13 +24,13 @@ I normally install my whole game with [App Recipes](https://github.com/Jorl17/ap
 
 ## How it works
 
-`ProperUpscaler64.exe`, a part of Proper Shaders, looks for a DLL with six functions: `ProperNrLoad`, `ProperNrInit`, `ProperNrCreate`, `ProperNrEvaluate`, `ProperNrRelease` and `ProperNrShutdown`. We read in version 12-26 how it calls them, and wrote this DLL. `ProperNrLoad` loads `nvngx_dlssnr.dll`. Each of the others passes its call on to the matching `NVSDK_NGX_D3D12_` function there. All settings of Neural Rendering come from Proper Shaders.
+`ProperUpscaler64.exe`, a part of [Proper Shaders](https://www.patreon.com/djjr), looks for a DLL with six functions: `ProperNrLoad`, `ProperNrInit`, `ProperNrCreate`, `ProperNrEvaluate`, `ProperNrRelease` and `ProperNrShutdown`. We read in version 12-26 how it calls them, and wrote this DLL. `ProperNrLoad` loads `nvngx_dlssnr.dll`. Each of the others passes its call on to the matching `NVSDK_NGX_D3D12_` function there. All settings of Neural Rendering come from [Proper Shaders](https://www.patreon.com/djjr).
 
 No call to NVIDIA's DLL may be the last instruction of a function, because the compiler would turn it into a jump, and then the caller would no longer be this DLL. For this reason we store each result first and build with `-fno-optimize-sibling-calls`.
 
 ## Build and tests
 
-Put the `bin` folder of llvm-mingw in `PATH` and run this in a shell such as Git Bash. It builds a 64-bit DLL:
+Put the `bin` folder of [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) in `PATH` and run this in a shell such as [Git Bash](https://git-scm.com/downloads). It builds a 64-bit DLL:
 
     sh build.sh
 

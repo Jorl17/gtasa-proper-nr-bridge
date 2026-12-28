@@ -14,7 +14,7 @@ This is one part of [my custom GTA San Andreas mod set](https://github.com/Jorl1
 ## Install
 
 1. Install everything under "What you need", and put `nvngx_dlssnr.dll` into `modloader/Proper Shaders/library/DLSS5`.
-2. Download this repository and build the DLL, see [Build and tests](#build-and-tests). You get the file `nvngx.dll_dlssnr.dll`. Do not rename it, because NVIDIA's DLL works only with a caller that has `nvngx.dll` in its path.
+2. Download this repository and build the DLL, see [Build and tests](#build-and-tests). You get the file `nvngx.dll_dlssnr.dll`. Do not rename it, because the DLL by NVIDIA works only when `nvngx.dll` is in the path of the caller.
 3. Close the game and copy the file into `modloader/Proper Shaders/library/DLSS5` as well.
 4. Start the game.
 
@@ -24,9 +24,9 @@ I normally install my whole game with [App Recipes](https://github.com/Jorl17/ap
 
 ## How it works
 
-`ProperUpscaler64.exe`, a part of [Proper Shaders](https://www.patreon.com/djjr), looks for a DLL with six functions: `ProperNrLoad`, `ProperNrInit`, `ProperNrCreate`, `ProperNrEvaluate`, `ProperNrRelease` and `ProperNrShutdown`. We read in version 12-26 how it calls them, and wrote this DLL. `ProperNrLoad` loads `nvngx_dlssnr.dll`. Each of the others passes its call on to the matching `NVSDK_NGX_D3D12_` function there. All settings of Neural Rendering come from [Proper Shaders](https://www.patreon.com/djjr).
+`ProperUpscaler64.exe`, a part of [Proper Shaders](https://www.patreon.com/djjr), looks for a DLL with six functions: `ProperNrLoad`, `ProperNrInit`, `ProperNrCreate`, `ProperNrEvaluate`, `ProperNrRelease` and `ProperNrShutdown`. We read in version 12-26 how it calls them, and wrote this DLL. `ProperNrLoad` loads `nvngx_dlssnr.dll`. For each of the others, we call the matching `NVSDK_NGX_D3D12_` function there. All settings of Neural Rendering come from [Proper Shaders](https://www.patreon.com/djjr).
 
-No call to NVIDIA's DLL may be the last instruction of a function, because the compiler would turn it into a jump, and then the caller would no longer be this DLL. For this reason we store each result first and build with `-fno-optimize-sibling-calls`.
+No call to the DLL by NVIDIA may be the last instruction of a function, because the compiler would turn it into a jump, and then the caller would no longer be this DLL. For this reason we store each result first and build with `-fno-optimize-sibling-calls`.
 
 ## Build and tests
 
